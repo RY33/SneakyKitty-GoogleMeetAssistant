@@ -29,11 +29,15 @@ async def test_health_and_meeting_lifecycle() -> None:
         bad = await client.post("/meetings", json={"meet_link": "not-a-meet-link"})
         assert bad.status_code == 422
 
-        started = await client.post("/meetings", json={"meet_link": "meet.google.com/abc-defg-hij"})
+        started = await client.post(
+            "/meetings", json={"meet_link": "meet.google.com/abc-defg-hij"}
+        )
         assert started.status_code == 200
         meeting_id = started.json()["id"]
 
-        conflict = await client.post("/meetings", json={"meet_link": "meet.google.com/xyz-abcd-efg"})
+        conflict = await client.post(
+            "/meetings", json={"meet_link": "meet.google.com/xyz-abcd-efg"}
+        )
         assert conflict.status_code == 409
 
         await asyncio.sleep(0)

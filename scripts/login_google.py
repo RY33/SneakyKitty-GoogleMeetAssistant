@@ -19,7 +19,9 @@ async def main() -> None:
     """Open Google sign-in in the bot's persistent browser profile."""
     settings = load_settings()
     print(f"Opening browser profile at: {settings.bot_profile_dir.resolve()}")
-    print(f"Browser channel: {settings.browser_channel or 'Playwright bundled Chromium'}")
+    print(
+        f"Browser channel: {settings.browser_channel or 'Playwright bundled Chromium'}"
+    )
 
     async with async_playwright() as playwright:
         context = await launch_browser_context(
@@ -31,7 +33,9 @@ async def main() -> None:
         page = context.pages[0] if context.pages else await context.new_page()
         await page.goto("https://accounts.google.com/", wait_until="domcontentloaded")
         print("Sign in to the bot's Google account in the browser window.")
-        await asyncio.to_thread(input, "Press Enter here after you finish signing in...")
+        await asyncio.to_thread(
+            input, "Press Enter here after you finish signing in..."
+        )
         await context.close()
     print("Login session saved.")
 

@@ -4,14 +4,18 @@ import re
 
 # Common speech-to-text splits or mis-transcriptions mapped to regex fragments.
 _TOKEN_PATTERNS: dict[str, str] = {
-    "kitty": r"ki(?:tt|dd)y",
-    "kiddy": r"ki(?:tt|dd)y",
+    "kitty": r"(?:ki(?:tt|dd)y|katie)",
+    "kiddy": r"(?:ki(?:tt|dd)y|katie)",
 }
 
 
 def _expand_phrase_tokens(phrase: str) -> list[str]:
     """Split a wake phrase into words, expanding joined variants like sneakykitty."""
-    normalized = phrase.lower().replace("sneakykitty", "sneaky kitty").replace("hellokitty", "hello kitty")
+    normalized = (
+        phrase.lower()
+        .replace("sneakykitty", "sneaky kitty")
+        .replace("hellokitty", "hello kitty")
+    )
     return [part for part in re.split(r"[\s-]+", normalized.strip()) if part]
 
 
@@ -35,7 +39,7 @@ def extract_command(text: str, wake_phrases: list[str]) -> str | None:
     for phrase in wake_phrases:
         match = _build_phrase_pattern(phrase).search(text)
         if match:
-            trailing = text[match.end():].lstrip(" ,:-.!?\t\n")
+            trailing = text[match.end() :].lstrip(" ,:-.!?\t\n")
             return trailing.strip()
 
     return None
